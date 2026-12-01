@@ -12,6 +12,18 @@ jobs:
       - name: Baixar o codigo
         uses: actions/checkout@v4
 
+      - name: Localizar a pasta do projeto
+        id: find
+        run: |
+          FILE=$(find . -name build.gradle -not -path './.git/*' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "ERRO: build.gradle nao foi encontrado no repositorio. Envie build.gradle, settings.gradle e src/."
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "Projeto em: $DIR"
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
       - name: Instalar Java 8
         uses: actions/setup-java@v4
         with:
@@ -24,10 +36,11 @@ jobs:
           gradle-version: 7.6.4
 
       - name: Compilar
+        working-directory: ${{ steps.find.outputs.dir }}
         run: gradle build --no-daemon
 
       - name: Publicar o .jar
         uses: actions/upload-artifact@v4
         with:
           name: tacloot-jar
-          path: build/libs/*.jar
+          path: ${{ steps.find.outputs.dir }}/build/libs/*.jar
