@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="tacloot"
+version="${file.jarVersion}"
+displayName="TAC Loot Points"
+description='''
+Gera pontos de loot proceduralmente no mundo com armas completas e municao do Timeless and Classics Guns (TAC).
+'''
+
+[[dependencies.tacloot]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tacloot]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tacloot]]
+    modId="tac"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
